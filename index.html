@@ -101,7 +101,7 @@
   .gp-art{display:block;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
   .gp-art img{display:block;width:100%;height:auto;transition:transform .4s}
   .gp-art:hover img{transform:scale(1.03)}
-  .gp h3{font-family:var(--tf);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,5vw,3.8rem);line-height:.95}
+  .gp h3{overflow-wrap:anywhere;font-family:var(--tf);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,5vw,3.8rem);line-height:.95}
   .gp h3 span{background:var(--ta);-webkit-background-clip:text;background-clip:text;color:transparent}
   .gp h3 span + span{background-image:var(--tb)}
   .gp .tag{margin-top:14px;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.02rem;letter-spacing:.02em}
@@ -134,7 +134,7 @@
   footer a{color:var(--paper)}
 
   @media (max-width:860px){
-    .game,.studio-grid,.gp{grid-template-columns:1fr;gap:32px}
+    .game,.studio-grid,.gp,.gp:nth-child(even){grid-template-columns:1fr;gap:32px}
     .game:nth-of-type(even) .art,.gp:nth-child(even) .gp-art{order:0}
     .gp{padding:22px}
     .gp-art{max-width:420px}
