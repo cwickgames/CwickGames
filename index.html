@@ -29,7 +29,6 @@
     --body:"Atkinson Hyperlegible", system-ui, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
   body{background:var(--ink) radial-gradient(760px 640px at 82% 220px,rgba(74,111,224,.30),rgba(127,52,204,.12) 55%,transparent 75%) no-repeat;color:var(--paper);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
   a{color:inherit}
@@ -156,6 +155,13 @@
     .wrap{padding:0 20px}
   }
 </style>
+<script>
+  /* Always open at the top: ignore saved scroll spots and leftover #links */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  addEventListener("load", function(){ scrollTo(0, 0); });
+  addEventListener("pageshow", function(){ scrollTo(0, 0); });
+</script>
 </head>
 <body>
 

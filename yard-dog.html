@@ -15,6 +15,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=Russo+One&family=Montserrat:wght@900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/game.css">
+<script>
+  /* Always open at the top: ignore saved scroll spots and leftover #links */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  addEventListener("load", function(){ scrollTo(0, 0); });
+  addEventListener("pageshow", function(){ scrollTo(0, 0); });
+</script>
 </head>
 <body class="t-yard">
 <div class="brandline"></div>

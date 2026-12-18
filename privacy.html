@@ -19,6 +19,13 @@
   .muted{color:#8390ab}
   ul{padding-left:22px}
 </style>
+<script>
+  /* Always open at the top: ignore saved scroll spots and leftover #links */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  addEventListener("load", function(){ scrollTo(0, 0); });
+  addEventListener("pageshow", function(){ scrollTo(0, 0); });
+</script>
 </head>
 <body>
 <div class="wrap">
