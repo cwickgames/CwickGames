@@ -42,9 +42,9 @@ a{color:inherit}
 /* Studio bar */
 .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .mark{font-family:var(--display);text-decoration:none;display:flex;align-items:center;gap:12px;line-height:1}
-.mark img{height:34px;width:auto}
-.mark b{display:block;font-weight:800;font-size:1.2rem;letter-spacing:.02em}
-.mark small{display:block;margin-top:3px;font-weight:600;font-size:.58rem;letter-spacing:.42em;color:var(--muted)}
+.mark img{height:48px;width:auto}
+.mark b{display:block;font-weight:800;font-size:1.65rem;letter-spacing:.03em}
+.mark small{display:block;margin-top:4px;font-weight:600;font-size:.7rem;letter-spacing:.6em;color:var(--muted)}
 .top nav{display:flex;gap:24px}
 .top nav a{text-decoration:none;color:var(--muted);font-weight:700;font-size:.95rem}
 .top nav a:hover{color:var(--text)}
