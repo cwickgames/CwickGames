@@ -5,90 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CwickGames — Tycoon and strategy games from Spokane, Washington</title>
 <meta name="description" content="CwickGames is an independent studio in Spokane, Washington, making tycoon and strategy games about running real businesses. Play Yard Dog, GridStorm and Torque Empire.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#12192c">
+<meta property="og:title" content="CwickGames">
+<meta property="og:image" content="https://cwickgames.github.io/CwickGames/assets/cwickgames-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --pine:#0f2a24;
-    --pine-2:#163a32;
-    --fog:#eef0e8;
-    --steel:#8fa8a0;
-    --signal:#f2c230;
-    --rust:#c4552d;
-    --display:"Bricolage Grotesque", "Arial Narrow", sans-serif;
+    /* CwickGames brand: navy ink, cyan-to-violet gradient */
+    --ink:#12192c;
+    --ink-2:#1b2542;
+    --ink-3:#26335a;
+    --paper:#f3f6fb;
+    --slate:#8390ab;
+    --cyan:#12c8f0;
+    --blue:#4a6fe0;
+    --violet:#7f34cc;
+    --grad:linear-gradient(120deg,#12c8f0 0%,#4a6fe0 52%,#7f34cc 100%);
+    --display:"Lexend", "Arial", sans-serif;
     --body:"Atkinson Hyperlegible", system-ui, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-  body{background:var(--pine);color:var(--fog);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+  body{background:var(--ink) radial-gradient(760px 640px at 82% 220px,rgba(74,111,224,.30),rgba(127,52,204,.12) 55%,transparent 75%) no-repeat;color:var(--paper);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
   a{color:inherit}
-  :focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
   .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
 
   /* Header */
   .top{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
-  .mark{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
-  .mark svg{flex:none}
+  .mark{font-family:var(--display);text-decoration:none;display:flex;align-items:center;gap:12px;line-height:1}
+  .mark img{flex:none;height:38px;width:auto}
+  .mark b{display:block;font-weight:800;font-size:1.35rem;letter-spacing:.02em}
+  .mark small{display:block;margin-top:3px;font-weight:600;font-size:.62rem;letter-spacing:.42em;color:var(--slate)}
   .top nav{display:flex;gap:28px}
-  .top nav a{text-decoration:none;color:var(--steel);font-weight:700;font-size:.95rem}
-  .top nav a:hover{color:var(--fog)}
+  .top nav a{text-decoration:none;color:var(--slate);font-weight:700;font-size:.95rem}
+  .top nav a:hover{color:var(--paper)}
 
   /* Hero */
-  .hero{padding:72px 0 0}
-  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,8.2vw,6.6rem);line-height:.95;letter-spacing:-.035em;max-width:11ch}
-  .hero p{margin-top:28px;max-width:46ch;font-size:1.2rem;color:#cdd6cf}
+  .hero{padding:72px 0 0;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;position:relative}
+  .hero-logo{width:100%;height:auto;max-width:400px;justify-self:end;filter:drop-shadow(0 24px 48px rgba(18,200,240,.18))}
+  .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7vw,5.8rem);line-height:.98;letter-spacing:-.035em;max-width:11ch}
+  .hero p{margin-top:28px;max-width:46ch;font-size:1.2rem;color:#c4cbdc}
   .actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
   .btn{display:inline-block;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:999px;font-size:1rem}
-  .btn-main{background:var(--signal);color:var(--pine)}
-  .btn-main:hover{background:#ffd34f}
-  .btn-line{border:2px solid var(--steel);color:var(--fog)}
-  .btn-line:hover{border-color:var(--fog)}
+  .btn-main{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(74,111,224,.35)}
+  .btn-main:hover{filter:brightness(1.08)}
+  .btn-line{border:2px solid var(--slate);color:var(--paper)}
+  .btn-line:hover{border-color:var(--paper)}
   .horizon{display:block;width:100%;height:clamp(150px,18vw,260px);margin-top:64px}
 
   /* Games */
-  .games{background:var(--fog);color:var(--pine);padding:96px 0 40px}
+  .games{background:var(--paper);color:var(--ink);padding:96px 0 40px}
   .games-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+  .games-head h2{position:relative;padding-top:22px;}
+  .games-head h2::before{content:"";position:absolute;top:0;left:0;width:64px;height:6px;border-radius:3px;background:var(--grad)}
   .games-head h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.03em;line-height:1}
-  .games-head p{max-width:38ch;color:#3f5a52}
+  .games-head p{max-width:38ch;color:#4b5672}
 
-  .game{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding:48px 0;border-top:2px solid var(--pine)}
+  .game{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding:48px 0;border-top:2px solid var(--ink)}
   .game:nth-of-type(even) .art{order:2}
   .art{border-radius:22px;overflow:hidden;aspect-ratio:400/280}
   .art svg{display:block;width:100%;height:100%}
   .game h3{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,4.6vw,3.4rem);letter-spacing:-.03em;line-height:1}
-  .genre{margin-top:10px;font-weight:700;color:var(--rust)}
-  .game p.desc{margin-top:18px;max-width:42ch;color:#2c4740}
+  .genre{margin-top:10px;font-weight:700;color:var(--violet)}
+  .game p.desc{margin-top:18px;max-width:42ch;color:#2f3a55}
   .game ul{list-style:none;margin-top:20px;display:grid;gap:8px}
-  .game li{padding-left:22px;position:relative;color:#2c4740}
-  .game li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:2px;background:var(--signal);transform:rotate(45deg)}
+  .game li{padding-left:22px;position:relative;color:#2f3a55}
+  .game li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:2px;background:var(--grad);transform:rotate(45deg)}
   .game .actions{margin-top:28px}
-  .game .btn-main{background:var(--pine);color:var(--fog)}
-  .game .btn-main:hover{background:var(--pine-2)}
-  .status{display:inline-flex;align-items:center;gap:8px;padding:13px 4px;font-weight:700;color:#3f5a52}
-  .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rust)}
+  .game .btn-main{background:var(--ink);color:var(--paper);box-shadow:none}
+  .game .btn-main:hover{background:var(--ink-3);filter:none}
+  .status{display:inline-flex;align-items:center;gap:8px;padding:13px 4px;font-weight:700;color:#4b5672}
+  .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(18,200,240,.2)}
 
   /* Studio */
   .studio{padding:110px 0}
   .studio-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:72px}
   .studio h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.4vw,3.2rem);letter-spacing:-.03em;line-height:1.02;max-width:16ch}
-  .studio .copy p{margin-top:22px;max-width:52ch;color:#cdd6cf}
-  .card{background:var(--pine-2);border-radius:22px;padding:34px}
+  .studio .copy p{margin-top:22px;max-width:52ch;color:#c4cbdc}
+  .card{background:var(--ink-2);border-radius:22px;padding:34px;border:1px solid var(--ink-3);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad)}
   .card dl{display:grid;gap:20px}
-  .card dt{color:var(--steel);font-size:.9rem}
+  .card dt{color:var(--slate);font-size:.9rem}
   .card dd{font-weight:700;font-size:1.1rem}
-  .card a{color:var(--signal)}
+  .card a{color:var(--cyan)}
 
   /* Footer */
-  footer{border-top:1px solid #2a4a42;padding:30px 0 40px;color:var(--steel);font-size:.95rem}
+  footer{border-top:1px solid var(--ink-3);padding:30px 0 40px;color:var(--slate);font-size:.95rem}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:var(--fog)}
+  footer a{color:var(--paper)}
 
   @media (max-width:860px){
     .game,.studio-grid{grid-template-columns:1fr;gap:32px}
     .game:nth-of-type(even) .art{order:0}
     .top nav{gap:18px}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-logo{display:none}
     .hero{padding-top:40px}
   }
   @media (max-width:520px){
@@ -101,12 +120,8 @@
 
 <header class="wrap top">
   <a class="mark" href="#" aria-label="CwickGames home">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-      <rect width="34" height="34" rx="9" fill="#f2c230"/>
-      <path d="M23 11.5a8 8 0 1 0 0 11" fill="none" stroke="#0f2a24" stroke-width="4.2" stroke-linecap="round"/>
-      <circle cx="24.5" cy="17" r="2.6" fill="#c4552d"/>
-    </svg>
-    CwickGames
+    <img src="assets/cwick-mark.webp" alt="" width="59" height="38">
+    <span><b>CWICK</b><small>GAMES</small></span>
   </a>
   <nav aria-label="Main">
     <a class="keep" href="#games">Games</a>
@@ -117,40 +132,44 @@
 
 <main>
 <section class="hero">
-  <div class="wrap">
-    <h1>We make games about running things.</h1>
+  <div class="wrap hero-grid">
+   <div>
+    <h1>We make games about <em>running things.</em></h1>
     <p>Supply yards, power grids, car factories. CwickGames is a small studio in Spokane, Washington, building tycoon and strategy games with real-world depth, made for your phone.</p>
     <div class="actions">
       <a class="btn btn-main" href="https://cwickgames.github.io/Yard-Dog/play.html">Play the Yard Dog demo</a>
       <a class="btn btn-line" href="#games">See all games</a>
     </div>
+   </div>
+   <img class="hero-logo" src="assets/cwick-mark.webp" alt="CwickGames logo" width="622" height="400">
   </div>
 
   <!-- A horizon that ties the three games together: pines, a fence line, power lines, and a car on the road -->
   <svg class="horizon" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a fence line, power poles and a car on a road at sunset beneath pine trees">
-    <circle cx="1060" cy="120" r="78" fill="#f2c230"/>
-    <path d="M0 170 L120 120 L230 150 L360 96 L470 140 L600 110 L720 150 L860 104 L980 140 L1120 100 L1260 146 L1440 110 L1440 260 L0 260Z" fill="#163a32"/>
+    <defs><linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c8f0"/><stop offset=".52" stop-color="#4a6fe0"/><stop offset="1" stop-color="#7f34cc"/></linearGradient></defs>
+    <circle cx="1060" cy="120" r="78" fill="url(#sun)"/>
+    <path d="M0 170 L120 120 L230 150 L360 96 L470 140 L600 110 L720 150 L860 104 L980 140 L1120 100 L1260 146 L1440 110 L1440 260 L0 260Z" fill="#1b2542"/>
     <!-- pines -->
-    <g fill="#0b211c">
+    <g fill="#0d1322">
       <path d="M60 210 L92 120 L124 210Z"/><path d="M110 214 L150 96 L190 214Z"/><path d="M175 212 L204 134 L233 212Z"/>
       <path d="M1300 212 L1336 112 L1372 212Z"/><path d="M1350 214 L1392 90 L1434 214Z"/>
     </g>
     <!-- power poles and wires -->
-    <g stroke="#8fa8a0" stroke-width="5" stroke-linecap="round" fill="none">
+    <g stroke="#8390ab" stroke-width="5" stroke-linecap="round" fill="none">
       <path d="M420 214 V92 M400 104 H440"/>
       <path d="M760 214 V92 M740 104 H780"/>
       <path d="M1100 214 V92 M1080 104 H1120"/>
     </g>
-    <g stroke="#8fa8a0" stroke-width="2" fill="none">
+    <g stroke="#8390ab" stroke-width="2" fill="none">
       <path d="M402 104 Q590 140 742 104 Q930 140 1082 104"/>
       <path d="M438 104 Q590 136 778 104 Q930 136 1118 104"/>
       <path d="M402 104 Q300 136 230 120"/>
     </g>
     <!-- road -->
-    <rect x="0" y="214" width="1440" height="46" fill="#0b211c"/>
-    <path d="M0 238 H1440" stroke="#f2c230" stroke-width="3" stroke-dasharray="30 26"/>
+    <rect x="0" y="214" width="1440" height="46" fill="#0d1322"/>
+    <path d="M0 238 H1440" stroke="#12c8f0" stroke-width="3" stroke-dasharray="30 26"/>
     <!-- picket fence -->
-    <g fill="#eef0e8">
+    <g fill="#f3f6fb">
       <rect x="250" y="186" width="380" height="6" rx="2"/>
       <rect x="250" y="202" width="380" height="6" rx="2"/>
       <g id="pk"><path d="M256 214 V178 L263 170 L270 178 V214Z"/></g>
@@ -160,10 +179,10 @@
     </g>
     <!-- car -->
     <g transform="translate(880 186)">
-      <path d="M0 30 Q2 16 20 14 L44 4 Q56 0 74 0 L104 2 Q118 4 128 14 L150 18 Q160 20 160 30 V36 H0Z" fill="#c4552d"/>
-      <path d="M50 8 Q58 4 72 4 L84 4 V15 H40Z M90 4 L104 5 Q114 7 120 14 H90Z" fill="#0f2a24"/>
-      <circle cx="34" cy="38" r="12" fill="#0b211c"/><circle cx="34" cy="38" r="5" fill="#8fa8a0"/>
-      <circle cx="126" cy="38" r="12" fill="#0b211c"/><circle cx="126" cy="38" r="5" fill="#8fa8a0"/>
+      <path d="M0 30 Q2 16 20 14 L44 4 Q56 0 74 0 L104 2 Q118 4 128 14 L150 18 Q160 20 160 30 V36 H0Z" fill="#7f34cc"/>
+      <path d="M50 8 Q58 4 72 4 L84 4 V15 H40Z M90 4 L104 5 Q114 7 120 14 H90Z" fill="#12192c"/>
+      <circle cx="34" cy="38" r="12" fill="#0d1322"/><circle cx="34" cy="38" r="5" fill="#8390ab"/>
+      <circle cx="126" cy="38" r="12" fill="#0d1322"/><circle cx="126" cy="38" r="5" fill="#8390ab"/>
     </g>
   </svg>
 </section>
@@ -196,7 +215,7 @@
             <path d="M300 210 V160 L308 150 L316 160 V210Z"/><path d="M326 210 V160 L334 150 L342 160 V210Z"/>
             <path d="M352 210 V160 L360 150 L368 160 V210Z"/><path d="M378 210 V160 L386 150 L394 160 V210Z"/>
           </g>
-          <text x="34" y="252" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="40" fill="#eef0e8" letter-spacing="-1">Yard Dog</text>
+          <text x="34" y="252" font-family="Lexend, sans-serif" font-weight="800" font-size="40" fill="#eef0e8" letter-spacing="-1">Yard Dog</text>
         </svg>
       </div>
       <div>
@@ -272,7 +291,7 @@
           </g>
           <path d="M200 150 L276 104" stroke="#f2c230" stroke-width="7" stroke-linecap="round"/>
           <circle cx="200" cy="150" r="14" fill="#f2c230"/>
-          <text x="200" y="222" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#eef0e8">x1000 rpm</text>
+          <text x="200" y="222" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="800" font-size="22" fill="#eef0e8">x1000 rpm</text>
         </svg>
       </div>
       <div>
