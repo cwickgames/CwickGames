@@ -49,7 +49,7 @@
   .top nav a.ig:hover{color:#e1306c}
 
   /* Hero */
-  .hero{padding:72px 0 0;position:relative;overflow:hidden}
+  .hero{padding:72px 0 88px;position:relative;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;position:relative}
   .hero-logo{justify-self:end;display:flex;flex-direction:column;align-items:center;width:100%;max-width:360px;text-decoration:none}
   .hero-logo img{width:100%;height:auto;filter:drop-shadow(0 24px 48px rgba(18,200,240,.22))}
@@ -64,10 +64,9 @@
   .btn-main:hover{filter:brightness(1.08)}
   .btn-line{border:2px solid var(--slate);color:var(--paper)}
   .btn-line:hover{border-color:var(--paper)}
-  .horizon{display:block;width:100%;height:clamp(150px,18vw,260px);margin-top:64px}
 
   /* Games */
-  .games{background:var(--paper);color:var(--ink);padding:96px 0 40px}
+  .games{background:var(--paper);color:var(--ink);padding:64px 0 40px}
   .games-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
   .games-head h2{position:relative;padding-top:22px;}
   .games-head h2::before{content:"";position:absolute;top:0;left:0;width:64px;height:6px;border-radius:3px;background:var(--grad)}
@@ -147,7 +146,9 @@
     .hero-grid{grid-template-columns:1fr}
     .hero-logo{display:none}
     .hero-grid{text-align:left}
-    .hero{padding-top:40px}
+    .hero{padding-top:40px;padding-bottom:48px}
+    .games{padding-top:44px}
+    .games-head{margin-bottom:32px}
   }
   @media (max-width:520px){
     .top nav a:not(.keep){display:none}
@@ -194,47 +195,6 @@
    <div class="hero-logo" role="img" aria-label="CwickGames logo"><img src="assets/cwick-mark.webp" alt="" width="622" height="400"><b>CWICK</b><small>GAMES</small></div>
   </div>
 
-  <!-- A horizon that ties the three games together: pines, a fence line, power lines, and a car on the road -->
-  <svg class="horizon" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a fence line, power poles and a car on a road at sunset beneath pine trees">
-    <defs><linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c8f0"/><stop offset=".52" stop-color="#4a6fe0"/><stop offset="1" stop-color="#7f34cc"/></linearGradient></defs>
-    <circle cx="1060" cy="120" r="78" fill="url(#sun)"/>
-    <path d="M0 170 L120 120 L230 150 L360 96 L470 140 L600 110 L720 150 L860 104 L980 140 L1120 100 L1260 146 L1440 110 L1440 260 L0 260Z" fill="#1b2542"/>
-    <!-- pines -->
-    <g fill="#0d1322">
-      <path d="M60 210 L92 120 L124 210Z"/><path d="M110 214 L150 96 L190 214Z"/><path d="M175 212 L204 134 L233 212Z"/>
-      <path d="M1300 212 L1336 112 L1372 212Z"/><path d="M1350 214 L1392 90 L1434 214Z"/>
-    </g>
-    <!-- power poles and wires -->
-    <g stroke="#8390ab" stroke-width="5" stroke-linecap="round" fill="none">
-      <path d="M420 214 V92 M400 104 H440"/>
-      <path d="M760 214 V92 M740 104 H780"/>
-      <path d="M1100 214 V92 M1080 104 H1120"/>
-    </g>
-    <g stroke="#8390ab" stroke-width="2" fill="none">
-      <path d="M402 104 Q590 140 742 104 Q930 140 1082 104"/>
-      <path d="M438 104 Q590 136 778 104 Q930 136 1118 104"/>
-      <path d="M402 104 Q300 136 230 120"/>
-    </g>
-    <!-- road -->
-    <rect x="0" y="214" width="1440" height="46" fill="#0d1322"/>
-    <path d="M0 238 H1440" stroke="#12c8f0" stroke-width="3" stroke-dasharray="30 26"/>
-    <!-- picket fence -->
-    <g fill="#f3f6fb">
-      <rect x="250" y="186" width="380" height="6" rx="2"/>
-      <rect x="250" y="202" width="380" height="6" rx="2"/>
-      <g id="pk"><path d="M256 214 V178 L263 170 L270 178 V214Z"/></g>
-      <use href="#pk" x="22"/><use href="#pk" x="44"/><use href="#pk" x="66"/><use href="#pk" x="88"/><use href="#pk" x="110"/>
-      <use href="#pk" x="132"/><use href="#pk" x="154"/><use href="#pk" x="176"/><use href="#pk" x="198"/><use href="#pk" x="220"/>
-      <use href="#pk" x="242"/><use href="#pk" x="264"/><use href="#pk" x="286"/><use href="#pk" x="308"/><use href="#pk" x="330"/><use href="#pk" x="352"/>
-    </g>
-    <!-- car -->
-    <g transform="translate(880 186)">
-      <path d="M0 30 Q2 16 20 14 L44 4 Q56 0 74 0 L104 2 Q118 4 128 14 L150 18 Q160 20 160 30 V36 H0Z" fill="#7f34cc"/>
-      <path d="M50 8 Q58 4 72 4 L84 4 V15 H40Z M90 4 L104 5 Q114 7 120 14 H90Z" fill="#12192c"/>
-      <circle cx="34" cy="38" r="12" fill="#0d1322"/><circle cx="34" cy="38" r="5" fill="#8390ab"/>
-      <circle cx="126" cy="38" r="12" fill="#0d1322"/><circle cx="126" cy="38" r="5" fill="#8390ab"/>
-    </g>
-  </svg>
 </section>
 
 <section class="games" id="games">
