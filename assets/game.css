@@ -1,0 +1,105 @@
+/* Shared styles for the per-game pages. Each page sets a theme class on <body>. */
+:root{
+  --display:"Lexend", Arial, sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, sans-serif;
+  --title:"Russo One", "Lexend", Arial, sans-serif;
+  --brand-grad:linear-gradient(120deg,#12c8f0 0%,#4a6fe0 52%,#7f34cc 100%);
+}
+/* Yard Dog: dusk sky over a green steel yard, safety orange */
+.t-yard{
+  --bg:#13271f; --bg-2:#1b3a30; --line:#2e5246; --sky:#3a4763; --sky-2:#b4643a;
+  --text:#eef2ec; --muted:#a9bcb2; --accent:#f39a2b; --accent-2:#ffc25a; --accent-ink:#2a1a06;
+  --title-a:linear-gradient(180deg,#ffffff 0%,#d8e6ef 55%,#a9bfcf 100%);
+  --title-b:linear-gradient(180deg,#ffd27a 0%,#f39a2b 60%,#c86a12 100%);
+  --glow:rgba(243,154,43,.35);
+}
+/* GridStorm: storm-night navy, electric yellow, cool cyan */
+.t-grid{
+  --bg:#0e1522; --bg-2:#162236; --line:#273a55; --sky:#1b2840; --sky-2:#3c3360;
+  --text:#eef3fa; --muted:#9fb0c8; --accent:#f6c836; --accent-2:#ffe27a; --accent-ink:#221a02;
+  --title-a:linear-gradient(180deg,#ffffff 0%,#dfeaf6 55%,#9fb8d4 100%);
+  --title-b:linear-gradient(180deg,#fff0a0 0%,#f6c836 55%,#d79a12 100%);
+  --glow:rgba(127,211,230,.32);
+}
+/* Torque Empire: showroom charcoal, molten orange, a hint of blue */
+.t-torque{
+  --bg:#141518; --bg-2:#1d1f24; --line:#30343c; --sky:#1b2330; --sky-2:#3a2414;
+  --text:#f2f2f2; --muted:#a6abb5; --accent:#ff7a12; --accent-2:#ffa040; --accent-ink:#1a0d02;
+  --title-a:linear-gradient(180deg,#ffb04a 0%,#ff7a12 55%,#e0560a 100%);
+  --title-b:var(--title-a);
+  --title:"Montserrat", "Lexend", Arial, sans-serif;
+  --glow:rgba(255,122,18,.35);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* Studio bar */
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.mark{font-family:var(--display);text-decoration:none;display:flex;align-items:center;gap:12px;line-height:1}
+.mark img{height:34px;width:auto}
+.mark b{display:block;font-weight:800;font-size:1.2rem;letter-spacing:.02em}
+.mark small{display:block;margin-top:3px;font-weight:600;font-size:.58rem;letter-spacing:.42em;color:var(--muted)}
+.top nav{display:flex;gap:24px}
+.top nav a{text-decoration:none;color:var(--muted);font-weight:700;font-size:.95rem}
+.top nav a:hover{color:var(--text)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 520px at 78% 30%,var(--glow),transparent 70%),
+  linear-gradient(180deg,var(--sky) 0%,var(--bg) 78%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:40px 0 88px}
+.badge{display:inline-block;font-family:var(--display);font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent-ink);background:linear-gradient(180deg,var(--accent-2),var(--accent));padding:9px 18px;border-radius:12px;box-shadow:0 0 24px var(--glow)}
+.title{margin-top:22px;font-family:var(--title);font-weight:900;font-size:clamp(3.2rem,9vw,7rem);line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+.title span{background:var(--title-a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.title span + span{background-image:var(--title-b)}
+.title .stack{display:block}
+.tagline{margin-top:20px;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(1.05rem,2vw,1.35rem);color:var(--text);max-width:32ch}
+.lede{margin-top:16px;max-width:46ch;color:var(--muted);font-size:1.12rem}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips li{font-family:var(--display);font-weight:600;font-size:.95rem;padding:9px 16px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.04)}
+.chips li b{color:var(--accent);margin-right:6px}
+.actions{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;font-family:var(--display);font-weight:800;text-decoration:none;padding:15px 26px;border-radius:14px;font-size:1rem;letter-spacing:.01em}
+.btn-main{background:linear-gradient(180deg,var(--accent-2),var(--accent));color:var(--accent-ink);box-shadow:0 8px 28px var(--glow)}
+.btn-main:hover{filter:brightness(1.06)}
+.btn-line{border:2px solid var(--line);color:var(--text)}
+.btn-line:hover{border-color:var(--text)}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--muted)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.poster{justify-self:end;width:100%;max-width:440px;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
+.poster img{display:block;width:100%;height:auto}
+
+/* Body sections */
+.about{background:var(--bg-2);padding:88px 0;border-top:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.about h2{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.02}
+.about h2 em{font-style:normal;color:var(--accent)}
+.about p{margin-top:18px;color:var(--muted);max-width:50ch}
+.features{list-style:none;display:grid;gap:14px}
+.features li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.features h3{font-family:var(--display);font-weight:800;font-size:1.08rem}
+.features p{margin-top:4px;font-size:.98rem}
+.cta{padding:80px 0;text-align:center}
+.cta h2{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(1.8rem,4vw,2.8rem)}
+.cta .actions{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--text)}
+.brandline{height:3px;background:var(--brand-grad)}
+
+@media (max-width:860px){
+  .hero-grid,.about-grid{grid-template-columns:1fr;gap:36px}
+  .poster{justify-self:center;max-width:380px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 20px}
+  .top nav a:not(.keep){display:none}
+}

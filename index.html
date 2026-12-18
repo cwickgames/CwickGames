@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CwickGames — Tycoon and strategy games from Spokane, Washington</title>
-<meta name="description" content="CwickGames is an independent studio in Spokane, Washington, making tycoon and strategy games about running real businesses. Play Yard Dog, GridStorm and Torque Empire.">
+<title>CwickGames: Games worth getting lost in</title>
+<meta name="description" content="CwickGames makes strategy, tycoon and adventure games, made for fun. Play the free web demos of Yard Dog, GridStorm and Torque Empire.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#12192c">
@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://cwickgames.github.io/CwickGames/assets/cwickgames-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Russo+One&family=Montserrat:wght@900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     /* CwickGames brand: navy ink, cyan-to-violet gradient */
@@ -51,7 +51,7 @@
   .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;position:relative}
   .hero-logo{width:100%;height:auto;max-width:400px;justify-self:end;filter:drop-shadow(0 24px 48px rgba(18,200,240,.18))}
   .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7vw,5.8rem);line-height:.98;letter-spacing:-.035em;max-width:11ch}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7vw,5.8rem);line-height:.98;letter-spacing:-.035em;max-width:12.5ch}
   .hero p{margin-top:28px;max-width:46ch;font-size:1.2rem;color:#c4cbdc}
   .actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
   .btn{display:inline-block;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:999px;font-size:1rem}
@@ -85,6 +85,37 @@
   .status{display:inline-flex;align-items:center;gap:8px;padding:13px 4px;font-weight:700;color:#4b5672}
   .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(18,200,240,.2)}
 
+
+  /* Lineup: each game panel borrows its poster's look */
+  .lineup{display:grid;gap:28px}
+  .gp{--bg:#13271f;--line:#2e5246;--muted:#a9bcb2;--accent:#f39a2b;--accent-2:#ffc25a;--ink:#2a1a06;--glow:rgba(243,154,43,.32);
+    --ta:linear-gradient(180deg,#fff,#d8e6ef 55%,#a9bfcf);--tb:linear-gradient(180deg,#ffd27a,#f39a2b 60%,#c86a12);--tf:"Russo One","Lexend",sans-serif;
+    display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:48px;align-items:center;padding:34px;border-radius:28px;color:#eef2f6;
+    background:radial-gradient(700px 420px at 85% 10%,var(--glow),transparent 70%),var(--bg);border:1px solid var(--line)}
+  .gp.grid{--bg:#0e1522;--line:#273a55;--muted:#9fb0c8;--accent:#f6c836;--accent-2:#ffe27a;--ink:#221a02;--glow:rgba(127,211,230,.26);
+    --ta:linear-gradient(180deg,#fff,#dfeaf6 55%,#9fb8d4);--tb:linear-gradient(180deg,#fff0a0,#f6c836 55%,#d79a12)}
+  .gp.torque{--bg:#141518;--line:#30343c;--muted:#a6abb5;--accent:#ff7a12;--accent-2:#ffa040;--ink:#1a0d02;--glow:rgba(255,122,18,.28);
+    --ta:linear-gradient(180deg,#ffb04a,#ff7a12 55%,#e0560a);--tb:var(--ta);--tf:"Montserrat","Lexend",sans-serif}
+  .gp:nth-child(even){grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
+  .gp:nth-child(even) .gp-art{order:2}
+  .gp-art{display:block;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .gp-art img{display:block;width:100%;height:auto;transition:transform .4s}
+  .gp-art:hover img{transform:scale(1.03)}
+  .gp h3{font-family:var(--tf);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,5vw,3.8rem);line-height:.95}
+  .gp h3 span{background:var(--ta);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gp h3 span + span{background-image:var(--tb)}
+  .gp .tag{margin-top:14px;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.02rem;letter-spacing:.02em}
+  .gp p.desc{margin-top:12px;max-width:44ch;color:var(--muted)}
+  .gp .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .gp .chips li{font-family:var(--display);font-weight:600;font-size:.9rem;padding:7px 13px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.04)}
+  .gp .actions{margin-top:24px;align-items:center}
+  .gp .btn{border-radius:14px;font-family:var(--display);font-weight:800}
+  .gp .btn-main{background:linear-gradient(180deg,var(--accent-2),var(--accent));color:var(--ink);box-shadow:0 8px 24px var(--glow)}
+  .gp .btn-line{border-color:var(--line);color:#eef2f6}
+  .gp .btn-line:hover{border-color:#eef2f6}
+  .gp .status{color:var(--muted);padding:0}
+  .gp .status::before{background:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+
   /* Studio */
   .studio{padding:110px 0}
   .studio-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:72px}
@@ -103,8 +134,10 @@
   footer a{color:var(--paper)}
 
   @media (max-width:860px){
-    .game,.studio-grid{grid-template-columns:1fr;gap:32px}
-    .game:nth-of-type(even) .art{order:0}
+    .game,.studio-grid,.gp{grid-template-columns:1fr;gap:32px}
+    .game:nth-of-type(even) .art,.gp:nth-child(even) .gp-art{order:0}
+    .gp{padding:22px}
+    .gp-art{max-width:420px}
     .top nav{gap:18px}
     .hero-grid{grid-template-columns:1fr}
     .hero-logo{display:none}
@@ -134,8 +167,8 @@
 <section class="hero">
   <div class="wrap hero-grid">
    <div>
-    <h1>We make games about <em>running things.</em></h1>
-    <p>Supply yards, power grids, car factories. CwickGames is a small studio in Spokane, Washington, building tycoon and strategy games with real-world depth, made for your phone.</p>
+    <h1>Games worth <em>getting lost in.</em></h1>
+    <p>Strategy, tycoon and adventure games, made for fun.</p>
     <div class="actions">
       <a class="btn btn-main" href="https://cwickgames.github.io/Yard-Dog/play.html">Play the Yard Dog demo</a>
       <a class="btn btn-line" href="#games">See all games</a>
@@ -194,121 +227,50 @@
       <p>Each game launches on Google Play a month apart. Web demos are free to play now.</p>
     </div>
 
-    <article class="game">
-      <div class="art">
-        <svg viewBox="0 0 400 280" role="img" aria-label="Yard Dog artwork: stacked lumber and a picket fence in a supply yard">
-          <rect width="400" height="280" fill="#c4552d"/>
-          <circle cx="310" cy="78" r="44" fill="#f2c230"/>
-          <rect y="196" width="400" height="84" fill="#8a3a1e"/>
-          <!-- lumber stack -->
-          <g fill="#e9c38f" stroke="#8a3a1e" stroke-width="3">
-            <rect x="40" y="150" width="190" height="22" rx="3"/>
-            <rect x="52" y="128" width="190" height="22" rx="3"/>
-            <rect x="34" y="106" width="190" height="22" rx="3"/>
-            <rect x="60" y="84" width="170" height="22" rx="3"/>
-          </g>
-          <rect x="40" y="172" width="200" height="24" fill="#5b2412"/>
-          <!-- fence -->
-          <g fill="#eef0e8">
-            <rect x="240" y="168" width="160" height="7"/><rect x="240" y="186" width="160" height="7"/>
-            <path d="M248 210 V160 L256 150 L264 160 V210Z"/><path d="M274 210 V160 L282 150 L290 160 V210Z"/>
-            <path d="M300 210 V160 L308 150 L316 160 V210Z"/><path d="M326 210 V160 L334 150 L342 160 V210Z"/>
-            <path d="M352 210 V160 L360 150 L368 160 V210Z"/><path d="M378 210 V160 L386 150 L394 160 V210Z"/>
-          </g>
-          <text x="34" y="252" font-family="Lexend, sans-serif" font-weight="800" font-size="40" fill="#eef0e8" letter-spacing="-1">Yard Dog</text>
-        </svg>
-      </div>
+    <div class="lineup">
+    <article class="gp yard">
+      <a class="gp-art" href="yard-dog.html" aria-label="Yard Dog game page"><img src="assets/yard-dog-poster-sm.webp" alt="Yard Dog poster" width="640" height="801" loading="lazy"></a>
       <div>
-        <h3>Yard Dog</h3>
-        <div class="genre">Supply yard tycoon</div>
-        <p class="desc">Run a fence and deck supply yard. Keep the right stock on the shelves, win contractor accounts, hire a crew that knows the product, and grow one yard into a regional distributor.</p>
-        <ul>
-          <li>Inventory, pricing and contractor accounts</li>
-          <li>Open new branches, plants and supply contracts</li>
-          <li>Built by someone who works in the trade</li>
-        </ul>
+        <h3><span>Yard</span> <span>Dog</span></h3>
+        <div class="tag">Run the supply yard. Stock the shelves. Grow your branches.</div>
+        <p class="desc">Run a fence and deck supply yard, win contractor accounts and grow one yard into a regional distributor.</p>
+        <ul class="chips"><li>Fence &amp; Decking</li><li>Hire Your Crew</li><li>Supply Tycoon</li></ul>
         <div class="actions">
-          <a class="btn btn-main" href="https://cwickgames.github.io/Yard-Dog/play.html">Play the web demo</a>
-          <span class="status">Google Play coming soon</span>
+          <a class="btn btn-main" href="https://cwickgames.github.io/Yard-Dog/play.html">Play the free demo</a>
+          <a class="btn btn-line" href="yard-dog.html">Game page</a>
+          <span class="status">Coming soon to Google Play</span>
         </div>
       </div>
     </article>
-
-    <article class="game">
-      <div class="art">
-        <svg viewBox="0 0 400 280" role="img" aria-label="GridStorm artwork: a transmission tower under a storm with lightning">
-          <rect width="400" height="280" fill="#13325a"/>
-          <g fill="#1d4a80">
-            <ellipse cx="90" cy="64" rx="90" ry="34"/><ellipse cx="200" cy="50" rx="100" ry="38"/><ellipse cx="330" cy="66" rx="96" ry="34"/>
-          </g>
-          <path d="M268 70 L236 136 H262 L238 200 L300 118 H272 L296 70Z" fill="#f2c230"/>
-          <!-- tower -->
-          <g stroke="#cfe3f5" stroke-width="4" fill="none" stroke-linejoin="round">
-            <path d="M110 250 L140 96 L170 250"/>
-            <path d="M96 120 H184 M104 150 H176"/>
-            <path d="M122 190 L158 230 M158 190 L122 230 M128 150 L152 190 M152 150 L128 190"/>
-          </g>
-          <g stroke="#cfe3f5" stroke-width="2" fill="none">
-            <path d="M96 120 Q40 140 0 128"/><path d="M184 120 Q290 150 400 132"/>
-            <path d="M104 150 Q50 168 0 160"/><path d="M176 150 Q290 178 400 164"/>
-          </g>
-          <rect y="250" width="400" height="30" fill="#0b2140"/>
-          <g fill="#f2c230"><rect x="300" y="226" width="10" height="10"/><rect x="320" y="226" width="10" height="10"/><rect x="340" y="214" width="10" height="10"/><rect x="360" y="226" width="10" height="10"/></g>
-          <rect x="292" y="206" width="90" height="44" fill="none" stroke="#cfe3f5" stroke-width="3"/>
-        </svg>
-      </div>
+    <article class="gp grid">
+      <a class="gp-art" href="gridstorm.html" aria-label="GridStorm game page"><img src="assets/gridstorm-poster-sm.webp" alt="GridStorm poster" width="640" height="801" loading="lazy"></a>
       <div>
-        <h3>GridStorm</h3>
-        <div class="genre">Power utility tycoon</div>
-        <p class="desc">Build a power company from a single plant. Match generation to demand, string lines across the map, and keep the lights on when the storms roll in.</p>
-        <ul>
-          <li>Plan plants, lines and storage</li>
-          <li>Ride out outages and peak demand</li>
-          <li>Plays great in short sessions</li>
-        </ul>
+        <h3><span>Grid</span><span>storm</span></h3>
+        <div class="tag">Build the grid. Power the city. Keep the lights on.</div>
+        <p class="desc">Build a power company from a single plant and keep the city running when the storms roll in.</p>
+        <ul class="chips"><li>Power Plants</li><li>Grid Upgrades</li><li>Idle Tycoon</li></ul>
         <div class="actions">
-          <a class="btn btn-main" href="https://cwickgames.github.io/GridStorm/">Play the web demo</a>
-          <span class="status">Google Play coming soon</span>
+          <a class="btn btn-main" href="https://cwickgames.github.io/GridStorm/">Play the preview</a>
+          <a class="btn btn-line" href="gridstorm.html">Game page</a>
+          <span class="status">Coming soon to Google Play</span>
         </div>
       </div>
     </article>
-
-    <article class="game">
-      <div class="art">
-        <svg viewBox="0 0 400 280" role="img" aria-label="Torque Empire artwork: a tachometer gauge with the needle near the redline">
-          <rect width="400" height="280" fill="#2a2f33"/>
-          <rect y="0" width="400" height="280" fill="url(#tread)" opacity=".25"/>
-          <defs>
-            <pattern id="tread" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="12" height="28" fill="#4a5258"/>
-            </pattern>
-          </defs>
-          <circle cx="200" cy="150" r="112" fill="#15181a" stroke="#8fa8a0" stroke-width="6"/>
-          <path d="M262 74 A100 100 0 0 1 298 176" fill="none" stroke="#c4552d" stroke-width="14"/>
-          <g stroke="#eef0e8" stroke-width="4" stroke-linecap="round">
-            <path d="M124 214 L136 202"/><path d="M104 150 H122"/><path d="M124 86 L136 98"/>
-            <path d="M200 58 V76"/><path d="M276 86 L264 98"/><path d="M296 150 H278"/>
-          </g>
-          <path d="M200 150 L276 104" stroke="#f2c230" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="200" cy="150" r="14" fill="#f2c230"/>
-          <text x="200" y="222" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="800" font-size="22" fill="#eef0e8">x1000 rpm</text>
-        </svg>
-      </div>
+    <article class="gp torque">
+      <a class="gp-art" href="torque-empire.html" aria-label="Torque Empire game page"><img src="assets/torque-empire-poster-sm.webp" alt="Torque Empire poster" width="640" height="800" loading="lazy"></a>
       <div>
-        <h3>Torque Empire</h3>
-        <div class="genre">Car company tycoon and mechanic sim</div>
-        <p class="desc">Design cars, build the factory to make them, and get your hands dirty in the shop diagnosing and fixing what rolls in.</p>
-        <ul>
-          <li>Design and sell your own models</li>
-          <li>Run the factory floor</li>
-          <li>Diagnose and repair in the shop</li>
-        </ul>
+        <h3><span>Torque Empire</span></h3>
+        <div class="tag">From garage to gigafactory</div>
+        <p class="desc">Fix what rolls into the shop, hire a crew, then design, build and sell cars of your own.</p>
+        <ul class="chips"><li>Fix cars</li><li>Hire a crew</li><li>Build race cars</li><li>Design &amp; sell your own cars</li></ul>
         <div class="actions">
           <a class="btn btn-main" href="https://cwickgames.github.io/Torque-Empire/">Play the web demo</a>
-          <span class="status">Google Play coming soon</span>
+          <a class="btn btn-line" href="torque-empire.html">Game page</a>
+          <span class="status">Coming soon to Google Play</span>
         </div>
       </div>
     </article>
+    </div>
   </div>
 </section>
 
