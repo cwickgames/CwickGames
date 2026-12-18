@@ -1,321 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CwickGames — Tycoon and strategy games from Spokane, Washington</title>
-<meta name="description" content="CwickGames is an independent studio in Spokane, Washington, making tycoon and strategy games about running real businesses. Play Yard Dog, GridStorm and Torque Empire.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yard Dog · Fence & Deck Supply Tycoon</title>
+<meta name="description" content="Grow a rented lot into a national fence and deck supply company. A free business tycoon game you play in your browser.">
+<meta property="og:title" content="Yard Dog · Fence & Deck Supply Tycoon">
+<meta property="og:description" content="From a rented lot to a national supply company. Free to play in your browser.">
+<meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#123d2e">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  :root{
-    --pine:#0f2a24;
-    --pine-2:#163a32;
-    --fog:#eef0e8;
-    --steel:#8fa8a0;
-    --signal:#f2c230;
-    --rust:#c4552d;
-    --display:"Bricolage Grotesque", "Arial Narrow", sans-serif;
-    --body:"Atkinson Hyperlegible", system-ui, sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-  body{background:var(--pine);color:var(--fog);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
-  a{color:inherit}
-  :focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-
-  /* Header */
-  .top{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
-  .mark{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
-  .mark svg{flex:none}
-  .top nav{display:flex;gap:28px}
-  .top nav a{text-decoration:none;color:var(--steel);font-weight:700;font-size:.95rem}
-  .top nav a:hover{color:var(--fog)}
-
-  /* Hero */
-  .hero{padding:72px 0 0}
-  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,8.2vw,6.6rem);line-height:.95;letter-spacing:-.035em;max-width:11ch}
-  .hero p{margin-top:28px;max-width:46ch;font-size:1.2rem;color:#cdd6cf}
-  .actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
-  .btn{display:inline-block;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:999px;font-size:1rem}
-  .btn-main{background:var(--signal);color:var(--pine)}
-  .btn-main:hover{background:#ffd34f}
-  .btn-line{border:2px solid var(--steel);color:var(--fog)}
-  .btn-line:hover{border-color:var(--fog)}
-  .horizon{display:block;width:100%;height:clamp(150px,18vw,260px);margin-top:64px}
-
-  /* Games */
-  .games{background:var(--fog);color:var(--pine);padding:96px 0 40px}
-  .games-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
-  .games-head h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.03em;line-height:1}
-  .games-head p{max-width:38ch;color:#3f5a52}
-
-  .game{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding:48px 0;border-top:2px solid var(--pine)}
-  .game:nth-of-type(even) .art{order:2}
-  .art{border-radius:22px;overflow:hidden;aspect-ratio:400/280}
-  .art svg{display:block;width:100%;height:100%}
-  .game h3{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,4.6vw,3.4rem);letter-spacing:-.03em;line-height:1}
-  .genre{margin-top:10px;font-weight:700;color:var(--rust)}
-  .game p.desc{margin-top:18px;max-width:42ch;color:#2c4740}
-  .game ul{list-style:none;margin-top:20px;display:grid;gap:8px}
-  .game li{padding-left:22px;position:relative;color:#2c4740}
-  .game li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:2px;background:var(--signal);transform:rotate(45deg)}
-  .game .actions{margin-top:28px}
-  .game .btn-main{background:var(--pine);color:var(--fog)}
-  .game .btn-main:hover{background:var(--pine-2)}
-  .status{display:inline-flex;align-items:center;gap:8px;padding:13px 4px;font-weight:700;color:#3f5a52}
-  .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rust)}
-
-  /* Studio */
-  .studio{padding:110px 0}
-  .studio-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:72px}
-  .studio h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.4vw,3.2rem);letter-spacing:-.03em;line-height:1.02;max-width:16ch}
-  .studio .copy p{margin-top:22px;max-width:52ch;color:#cdd6cf}
-  .card{background:var(--pine-2);border-radius:22px;padding:34px}
-  .card dl{display:grid;gap:20px}
-  .card dt{color:var(--steel);font-size:.9rem}
-  .card dd{font-weight:700;font-size:1.1rem}
-  .card a{color:var(--signal)}
-
-  /* Footer */
-  footer{border-top:1px solid #2a4a42;padding:30px 0 40px;color:var(--steel);font-size:.95rem}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:var(--fog)}
-
-  @media (max-width:860px){
-    .game,.studio-grid{grid-template-columns:1fr;gap:32px}
-    .game:nth-of-type(even) .art{order:0}
-    .top nav{gap:18px}
-    .hero{padding-top:40px}
-  }
-  @media (max-width:520px){
-    .top nav a:not(.keep){display:none}
-    .wrap{padding:0 20px}
-  }
+:root{--g0:#0e2a20;--g1:#123d2e;--g2:#1d5a43;--o:#ffb21e;--o2:#f08c00;--cream:#f6f1e6;--ink:#e9f2ec;--mut:#a9c2b5;--wood:#b98b5a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--g0);color:var(--ink);font:17px/1.55 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--o)}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(14,42,32,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.5px;color:#fff;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}.brand b{color:var(--o)}
+.nav nav{display:flex;gap:18px;align-items:center}.nav nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,var(--o),var(--o2));color:#2a1700!important;font-weight:900;text-decoration:none;border-radius:14px;padding:14px 26px;box-shadow:0 5px 0 #a35d00,0 12px 28px rgba(0,0,0,.3);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a35d00}
+.btn.sm{padding:9px 16px;font-size:15px;box-shadow:0 3px 0 #a35d00}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:2px solid rgba(255,255,255,.22);box-shadow:none}
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 50% -10%,#2b7a5a 0,var(--g1) 45%,var(--g0) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:110px}
+.kick{display:inline-block;background:rgba(255,178,30,.14);color:var(--o);border:1px solid rgba(255,178,30,.35);border-radius:99px;padding:5px 14px;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.02;margin:18px 0 16px;color:#fff;letter-spacing:-.5px}h1 span{color:var(--o)}
+.lead{font-size:20px;color:#d6e6dc;max-width:34ch}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 14px}
+.note{color:var(--mut);font-size:14px}
+.cover{border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+.fence{position:absolute;left:0;right:0;bottom:-2px;height:78px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='78'%3E%3Cpath d='M6 78V16L22 2l16 14v62z' fill='%23c4955f' stroke='%238a6339' stroke-width='2'/%3E%3Cpath d='M22 6v72' stroke='%23a97c4a' stroke-width='1' opacity='.5'/%3E%3C/svg%3E") repeat-x bottom left/44px 78px}
+.fence:after{content:"";position:absolute;left:0;right:0;top:44px;height:8px;background:#8a6339;opacity:.85}.fence:before{content:"";position:absolute;left:0;right:0;top:66px;height:8px;background:#8a6339;opacity:.85}
+section{padding:80px 0}
+h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 10px;color:#fff}.sub{color:var(--mut);max-width:60ch;margin:0 0 36px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,#17493a,#123d2e);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:22px}
+.card .ic{font-size:30px}.card h3{margin:8px 0 6px;color:#fff;font-size:20px}.card p{margin:0;color:#c3d6cb;font-size:15.5px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.shots figure{margin:0;border-radius:18px;overflow:hidden;background:#0b231a;border:1px solid rgba(255,255,255,.07)}
+.shots img{cursor:zoom-in}
+.shots figcaption{padding:10px 14px;color:var(--mut);font-size:14px}
+.band{background:var(--cream);color:#1c2a22}.band h2{color:#123d2e}.band .sub{color:#4b5d52}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps div{background:#fff;border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(18,61,46,.08)}
+.steps div:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--o);color:#2a1700;font-weight:900;margin-bottom:8px}
+.steps b{display:block;color:#123d2e}.steps span{font-size:15px;color:#4b5d52}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.facts span{background:#123d2e;color:#e9f2ec;border-radius:99px;padding:7px 14px;font-weight:700;font-size:14px}
+.final{text-align:center;background:radial-gradient(800px 300px at 50% 120%,#2b7a5a,var(--g0))}
+.final p{color:#c3d6cb}
+footer{border-top:1px solid rgba(255,255,255,.07);padding:28px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--mut)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:20;padding:20px;cursor:zoom-out}.lb img{max-height:92vh;border-radius:12px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:96px}.cover{transform:none}.feat{grid-template-columns:1fr}.shots{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav nav a:not(.btn){display:none}}
 </style>
 </head>
 <body>
+<header><div class="wrap nav"><a class="brand" href="#"><img src="icon.png" alt="">YARD <b>DOG</b></a>
+<nav><a href="#features">Features</a><a href="#screens">Screens</a><a href="#how">How it plays</a><a class="btn sm" href="play.html">Play free</a></nav></div></header>
 
-<header class="wrap top">
-  <a class="mark" href="#" aria-label="CwickGames home">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-      <rect width="34" height="34" rx="9" fill="#f2c230"/>
-      <path d="M23 11.5a8 8 0 1 0 0 11" fill="none" stroke="#0f2a24" stroke-width="4.2" stroke-linecap="round"/>
-      <circle cx="24.5" cy="17" r="2.6" fill="#c4552d"/>
-    </svg>
-    CwickGames
-  </a>
-  <nav aria-label="Main">
-    <a class="keep" href="#games">Games</a>
-    <a href="#studio">Studio</a>
-    <a href="#studio">Contact</a>
-  </nav>
-</header>
+<div class="hero"><div class="wrap">
+ <div>
+  <span class="kick">Fence &amp; deck supply tycoon</span>
+  <h1>From a rented lot to a <span>national supply company.</span></h1>
+  <p class="lead">It's March 2000. You've got a rented lot, a beat-up pickup called Old Blue and a few pallets of chain link. Build it into the region's go-to yard, then take it national.</p>
+  <div class="ctas"><a class="btn" href="play.html">▶ Play free in your browser</a><a class="btn ghost" href="#screens">See it in action</a></div>
+  <p class="note">Works on phone, tablet and computer. No download, no sign-up. Your game saves on your device.</p>
+ </div>
+ <img class="cover" src="cover.jpg" alt="Yard Dog cover art: the Yard Dog mascot in a hard hat with the crew, over a wooden fence">
+</div><div class="fence"></div></div>
 
-<main>
-<section class="hero">
-  <div class="wrap">
-    <h1>We make games about running things.</h1>
-    <p>Supply yards, power grids, car factories. CwickGames is a small studio in Spokane, Washington, building tycoon and strategy games with real-world depth, made for your phone.</p>
-    <div class="actions">
-      <a class="btn btn-main" href="https://cwickgames.github.io/Yard-Dog/">Play the Yard Dog demo</a>
-      <a class="btn btn-line" href="#games">See all games</a>
-    </div>
-  </div>
+<section id="features"><div class="wrap">
+ <h2>Run the yard. Win the bid. Build the company.</h2>
+ <p class="sub">A deep business sim about the trade behind every backyard, made by someone who works in it.</p>
+ <div class="feat">
+  <div class="card"><div class="ic">🏗️</div><h3>Run the yard</h3><p>Hire counter staff, estimators, outside reps, yard crews, drivers and managers. Staff to your volume, keep morale up and watch your people grow.</p></div>
+  <div class="card"><div class="ic">📝</div><h3>Win the bid</h3><p>Quote contractors, deck pros, HOAs, ranches, builders, cities and GCs. Set the grade, brand, terms and margin, then see the scorecard against your rivals.</p></div>
+  <div class="card"><div class="ic">📈</div><h3>Ride the market</h3><p>Lumber, steel and resin prices follow real history: the housing boom, the 2008 crash, the 2021 lumber spike. Buy low and stock smart.</p></div>
+  <div class="card"><div class="ic">🚚</div><h3>Grow the operation</h3><p>Seven facilities, thirteen truck types, a 3D yard where forklifts load customers' trucks, and a second-story office when you outgrow the first.</p></div>
+  <div class="card"><div class="ic">🧑‍🔧</div><h3>Make it personal</h3><p>Build your founder in a 3D creator, pick a backstory and home region, and live through rival grudges, trade shows and big life moments.</p></div>
+  <div class="card"><div class="ic">📱</div><h3>Made for your phone</h3><p>Five tabs, one thumb. Decisions wait in your inbox instead of stopping the game, your assistant manager handles the routine calls, and a monthly digest tells you what needs you. Play relaxed or hands-on.</p></div>
+  <div class="card"><div class="ic">🏛️</div><h3>Go corporate</h3><p>Hand the keys to a branch manager, open headquarters and expand across the country with directors, HR, purchasing and imports.</p></div>
+ </div>
+</div></section>
 
-  <!-- A horizon that ties the three games together: pines, a fence line, power lines, and a car on the road -->
-  <svg class="horizon" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a fence line, power poles and a car on a road at sunset beneath pine trees">
-    <circle cx="1060" cy="120" r="78" fill="#f2c230"/>
-    <path d="M0 170 L120 120 L230 150 L360 96 L470 140 L600 110 L720 150 L860 104 L980 140 L1120 100 L1260 146 L1440 110 L1440 260 L0 260Z" fill="#163a32"/>
-    <!-- pines -->
-    <g fill="#0b211c">
-      <path d="M60 210 L92 120 L124 210Z"/><path d="M110 214 L150 96 L190 214Z"/><path d="M175 212 L204 134 L233 212Z"/>
-      <path d="M1300 212 L1336 112 L1372 212Z"/><path d="M1350 214 L1392 90 L1434 214Z"/>
-    </g>
-    <!-- power poles and wires -->
-    <g stroke="#8fa8a0" stroke-width="5" stroke-linecap="round" fill="none">
-      <path d="M420 214 V92 M400 104 H440"/>
-      <path d="M760 214 V92 M740 104 H780"/>
-      <path d="M1100 214 V92 M1080 104 H1120"/>
-    </g>
-    <g stroke="#8fa8a0" stroke-width="2" fill="none">
-      <path d="M402 104 Q590 140 742 104 Q930 140 1082 104"/>
-      <path d="M438 104 Q590 136 778 104 Q930 136 1118 104"/>
-      <path d="M402 104 Q300 136 230 120"/>
-    </g>
-    <!-- road -->
-    <rect x="0" y="214" width="1440" height="46" fill="#0b211c"/>
-    <path d="M0 238 H1440" stroke="#f2c230" stroke-width="3" stroke-dasharray="30 26"/>
-    <!-- picket fence -->
-    <g fill="#eef0e8">
-      <rect x="250" y="186" width="380" height="6" rx="2"/>
-      <rect x="250" y="202" width="380" height="6" rx="2"/>
-      <g id="pk"><path d="M256 214 V178 L263 170 L270 178 V214Z"/></g>
-      <use href="#pk" x="22"/><use href="#pk" x="44"/><use href="#pk" x="66"/><use href="#pk" x="88"/><use href="#pk" x="110"/>
-      <use href="#pk" x="132"/><use href="#pk" x="154"/><use href="#pk" x="176"/><use href="#pk" x="198"/><use href="#pk" x="220"/>
-      <use href="#pk" x="242"/><use href="#pk" x="264"/><use href="#pk" x="286"/><use href="#pk" x="308"/><use href="#pk" x="330"/><use href="#pk" x="352"/>
-    </g>
-    <!-- car -->
-    <g transform="translate(880 186)">
-      <path d="M0 30 Q2 16 20 14 L44 4 Q56 0 74 0 L104 2 Q118 4 128 14 L150 18 Q160 20 160 30 V36 H0Z" fill="#c4552d"/>
-      <path d="M50 8 Q58 4 72 4 L84 4 V15 H40Z M90 4 L104 5 Q114 7 120 14 H90Z" fill="#0f2a24"/>
-      <circle cx="34" cy="38" r="12" fill="#0b211c"/><circle cx="34" cy="38" r="5" fill="#8fa8a0"/>
-      <circle cx="126" cy="38" r="12" fill="#0b211c"/><circle cx="126" cy="38" r="5" fill="#8fa8a0"/>
-    </g>
-  </svg>
-</section>
+<section id="screens" style="padding-top:20px"><div class="wrap">
+ <h2>A look inside</h2><p class="sub">Tap any screenshot to enlarge it.</p>
+ <div class="shots">
+  <figure><img src="s1.jpg" alt="Building out the yard" loading="lazy"><figcaption>Grow a rented lot into a regional hub</figcaption></figure>
+  <figure><img src="s2.jpg" alt="Bidding a job" loading="lazy"><figcaption>Quote real jobs against real rivals</figcaption></figure>
+  <figure><img src="s3.jpg" alt="Inbox and monthly digest" loading="lazy"><figcaption>Decisions wait in your inbox while the game keeps moving</figcaption></figure>
+  <figure><img src="s4.jpg" alt="Five-tab mobile layout" loading="lazy"><figcaption>Five tabs, built for one thumb</figcaption></figure>
+  <figure><img src="s5.jpg" alt="3D founder with company logo cap" loading="lazy"><figcaption>Your founder in 3D, logo and all</figcaption></figure>
+  <figure><img src="s6.jpg" alt="Corporate expansion map" loading="lazy"><figcaption>Expand branch by branch</figcaption></figure>
+  <figure><img src="s7.jpg" alt="Relaxed or hands-on play style" loading="lazy"><figcaption>Play relaxed, or make every call</figcaption></figure>
+  <figure><img src="s8.jpg" alt="Approving an estimator bid" loading="lazy"><figcaption>Your team bids, you sign off</figcaption></figure>
+  <figure><img src="s9.jpg" alt="The scope of the game" loading="lazy"><figcaption>Decades of decisions, start to finish</figcaption></figure>
+ </div>
+</div></section>
 
-<section class="games" id="games">
-  <div class="wrap">
-    <div class="games-head">
-      <h2>The lineup</h2>
-      <p>Each game launches on Google Play a month apart. Web demos are free to play now.</p>
-    </div>
+<section id="how" class="band"><div class="wrap">
+ <h2>How a game plays out</h2><p class="sub">Every week you make the calls. Pause any time, or speed up when the yard's humming.</p>
+ <div class="steps">
+  <div><b>Open the gate</b><span>Stock your first lines, take walk-in orders and quote small jobs.</span></div>
+  <div><b>Build the crew</b><span>Hire the right people as volume grows, and keep trucks and yard moving.</span></div>
+  <div><b>Win the big ones</b><span>HOAs, cities and commercial contracts, plus trade shows and supplier deals.</span></div>
+  <div><b>Go national</b><span>Move to corporate, open branches and build a company that outlasts you.</span></div>
+ </div>
+ <div class="facts"><span>23 product lines</span><span>61 fictional brands</span><span>7 facilities</span><span>13 truck types</span><span>Real market history</span><span>Free to play</span></div>
+</div></section>
 
-    <article class="game">
-      <div class="art">
-        <svg viewBox="0 0 400 280" role="img" aria-label="Yard Dog artwork: stacked lumber and a picket fence in a supply yard">
-          <rect width="400" height="280" fill="#c4552d"/>
-          <circle cx="310" cy="78" r="44" fill="#f2c230"/>
-          <rect y="196" width="400" height="84" fill="#8a3a1e"/>
-          <!-- lumber stack -->
-          <g fill="#e9c38f" stroke="#8a3a1e" stroke-width="3">
-            <rect x="40" y="150" width="190" height="22" rx="3"/>
-            <rect x="52" y="128" width="190" height="22" rx="3"/>
-            <rect x="34" y="106" width="190" height="22" rx="3"/>
-            <rect x="60" y="84" width="170" height="22" rx="3"/>
-          </g>
-          <rect x="40" y="172" width="200" height="24" fill="#5b2412"/>
-          <!-- fence -->
-          <g fill="#eef0e8">
-            <rect x="240" y="168" width="160" height="7"/><rect x="240" y="186" width="160" height="7"/>
-            <path d="M248 210 V160 L256 150 L264 160 V210Z"/><path d="M274 210 V160 L282 150 L290 160 V210Z"/>
-            <path d="M300 210 V160 L308 150 L316 160 V210Z"/><path d="M326 210 V160 L334 150 L342 160 V210Z"/>
-            <path d="M352 210 V160 L360 150 L368 160 V210Z"/><path d="M378 210 V160 L386 150 L394 160 V210Z"/>
-          </g>
-          <text x="34" y="252" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="40" fill="#eef0e8" letter-spacing="-1">Yard Dog</text>
-        </svg>
-      </div>
-      <div>
-        <h3>Yard Dog</h3>
-        <div class="genre">Supply yard tycoon</div>
-        <p class="desc">Run a fence and deck supply yard. Keep the right stock on the shelves, win contractor accounts, hire a crew that knows the product, and grow one yard into a regional distributor.</p>
-        <ul>
-          <li>Inventory, pricing and contractor accounts</li>
-          <li>Open new branches, plants and supply contracts</li>
-          <li>Built by someone who works in the trade</li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn-main" href="https://cwickgames.github.io/Yard-Dog/">Play the web demo</a>
-          <span class="status">Google Play coming soon</span>
-        </div>
-      </div>
-    </article>
+<section class="final"><div class="wrap">
+ <h2>Your yard is waiting.</h2><p>Free in your browser. A Google Play version is on the way.</p>
+ <p style="margin-top:24px"><a class="btn" href="play.html">▶ Play Yard Dog</a></p>
+</div></section>
 
-    <article class="game">
-      <div class="art">
-        <svg viewBox="0 0 400 280" role="img" aria-label="GridStorm artwork: a transmission tower under a storm with lightning">
-          <rect width="400" height="280" fill="#13325a"/>
-          <g fill="#1d4a80">
-            <ellipse cx="90" cy="64" rx="90" ry="34"/><ellipse cx="200" cy="50" rx="100" ry="38"/><ellipse cx="330" cy="66" rx="96" ry="34"/>
-          </g>
-          <path d="M268 70 L236 136 H262 L238 200 L300 118 H272 L296 70Z" fill="#f2c230"/>
-          <!-- tower -->
-          <g stroke="#cfe3f5" stroke-width="4" fill="none" stroke-linejoin="round">
-            <path d="M110 250 L140 96 L170 250"/>
-            <path d="M96 120 H184 M104 150 H176"/>
-            <path d="M122 190 L158 230 M158 190 L122 230 M128 150 L152 190 M152 150 L128 190"/>
-          </g>
-          <g stroke="#cfe3f5" stroke-width="2" fill="none">
-            <path d="M96 120 Q40 140 0 128"/><path d="M184 120 Q290 150 400 132"/>
-            <path d="M104 150 Q50 168 0 160"/><path d="M176 150 Q290 178 400 164"/>
-          </g>
-          <rect y="250" width="400" height="30" fill="#0b2140"/>
-          <g fill="#f2c230"><rect x="300" y="226" width="10" height="10"/><rect x="320" y="226" width="10" height="10"/><rect x="340" y="214" width="10" height="10"/><rect x="360" y="226" width="10" height="10"/></g>
-          <rect x="292" y="206" width="90" height="44" fill="none" stroke="#cfe3f5" stroke-width="3"/>
-        </svg>
-      </div>
-      <div>
-        <h3>GridStorm</h3>
-        <div class="genre">Power utility tycoon</div>
-        <p class="desc">Build a power company from a single plant. Match generation to demand, string lines across the map, and keep the lights on when the storms roll in.</p>
-        <ul>
-          <li>Plan plants, lines and storage</li>
-          <li>Ride out outages and peak demand</li>
-          <li>Plays great in short sessions</li>
-        </ul>
-        <div class="actions">
-          <span class="status">Google Play coming soon</span>
-        </div>
-      </div>
-    </article>
+<footer><div class="wrap"><span>© 2026 CW Games · Yard Dog. All brands in the game are fictional.</span><span><a href="privacy.html">Privacy</a> · <a href="https://cwickgames.itch.io">itch.io</a></span></div></footer>
 
-    <article class="game">
-      <div class="art">
-        <svg viewBox="0 0 400 280" role="img" aria-label="Torque Empire artwork: a tachometer gauge with the needle near the redline">
-          <rect width="400" height="280" fill="#2a2f33"/>
-          <rect y="0" width="400" height="280" fill="url(#tread)" opacity=".25"/>
-          <defs>
-            <pattern id="tread" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="12" height="28" fill="#4a5258"/>
-            </pattern>
-          </defs>
-          <circle cx="200" cy="150" r="112" fill="#15181a" stroke="#8fa8a0" stroke-width="6"/>
-          <path d="M262 74 A100 100 0 0 1 298 176" fill="none" stroke="#c4552d" stroke-width="14"/>
-          <g stroke="#eef0e8" stroke-width="4" stroke-linecap="round">
-            <path d="M124 214 L136 202"/><path d="M104 150 H122"/><path d="M124 86 L136 98"/>
-            <path d="M200 58 V76"/><path d="M276 86 L264 98"/><path d="M296 150 H278"/>
-          </g>
-          <path d="M200 150 L276 104" stroke="#f2c230" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="200" cy="150" r="14" fill="#f2c230"/>
-          <text x="200" y="222" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#eef0e8">x1000 rpm</text>
-        </svg>
-      </div>
-      <div>
-        <h3>Torque Empire</h3>
-        <div class="genre">Car company tycoon and mechanic sim</div>
-        <p class="desc">Design cars, build the factory to make them, and get your hands dirty in the shop diagnosing and fixing what rolls in.</p>
-        <ul>
-          <li>Design and sell your own models</li>
-          <li>Run the factory floor</li>
-          <li>Diagnose and repair in the shop</li>
-        </ul>
-        <div class="actions">
-          <span class="status">Google Play coming soon</span>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="studio" id="studio">
-  <div class="wrap studio-grid">
-    <div class="copy">
-      <h2>A small studio from the Inland Northwest</h2>
-      <p>CwickGames started with one question: what would a tycoon game look like if it were made by someone who actually runs the business? Our games come from real trades and real places, and they're built to have systems you can dig into on a lunch break.</p>
-      <p>Questions, bug reports and press requests all go to the same inbox, and a real person reads every one.</p>
-    </div>
-    <div class="card">
-      <dl>
-        <div><dt>Company</dt><dd>CwickGames LLC</dd></div>
-        <div><dt>Location</dt><dd>Spokane, Washington, USA</dd></div>
-        <div><dt>Platforms</dt><dd>Android and web</dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:cwickgames@gmail.com">cwickgames@gmail.com</a></dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 CwickGames LLC</span>
-    <a href="privacy.html">Privacy policy</a>
-  </div>
-</footer>
-
+<div class="lb" id="lb" onclick="this.style.display='none'"><img alt=""></div>
+<script>document.querySelectorAll('.shots img').forEach(i=>i.addEventListener('click',()=>{const l=document.getElementById('lb');l.querySelector('img').src=i.src;l.querySelector('img').alt=i.alt;l.style.display='grid'}))</script>
 </body>
 </html>
