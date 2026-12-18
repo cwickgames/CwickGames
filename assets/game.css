@@ -109,3 +109,27 @@ footer a{color:var(--text)}
   .wrap.top{padding:22px 20px 10px}
   .wrap.hero-grid{padding:32px 20px 64px}
 }
+
+/* Aurelion: deep-space violet and imperial gold */
+.t-aur{
+  --bg:#0f0b1f; --bg-2:#171130; --line:#2f2656; --sky:#1c1540; --sky-2:#3a2a6a;
+  --text:#f1edfb; --muted:#aea6c9; --accent:#e2b24a; --accent-2:#f5d27e; --accent-ink:#221703;
+  --title-a:linear-gradient(180deg,#ffffff 0%,#e4dcfb 55%,#b3a6e6 100%);
+  --title-b:linear-gradient(180deg,#fbe3a0 0%,#e2b24a 55%,#b07e1c 100%);
+  --title:"Cinzel", "Lexend", Georgia, serif;
+  --glow:rgba(140,100,240,.35);
+}
+.t-aur .hero{background:linear-gradient(180deg,rgba(15,11,31,.55),var(--bg) 92%),url(aurelion-hero.webp) center/cover}
+.t-aur .title{letter-spacing:.02em;font-size:clamp(2.8rem,7.5vw,5.6rem)}
+.t-aur .title .stack{display:block}
+.t-aur .title small{display:block;margin-top:10px;font-size:.32em;letter-spacing:.18em;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.shot{border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.shot img{display:block;width:100%;height:auto}
+.species{padding:80px 0;background:var(--bg-2);border-top:1px solid var(--line)}
+.species h2{font-family:var(--title);font-weight:900;text-transform:uppercase;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.05;text-align:center}
+.species h2 em{font-style:normal;color:var(--accent)}
+.species > .wrap > p{margin:14px auto 0;max-width:56ch;text-align:center;color:var(--muted)}
+.portraits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.portraits figure{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.portraits img{display:block;width:100%;height:auto}
+@media (max-width:520px){.portraits{gap:10px}.portraits figure{border-radius:12px}}
