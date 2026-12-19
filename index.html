@@ -30,7 +30,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-  body{background:var(--ink) radial-gradient(760px 640px at 82% 220px,rgba(74,111,224,.30),rgba(127,52,204,.12) 55%,transparent 75%) no-repeat;color:var(--paper);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+  body{background:linear-gradient(90deg,#0b0d1c 0,rgba(11,13,28,0) 6%,rgba(11,13,28,0) 94%,#0b0d1c 100%) center top/1920px 684px no-repeat,url(assets/home-backdrop.webp) center top/auto 684px no-repeat,linear-gradient(#0b0d1c 0 684px,var(--ink) 684px);color:var(--paper);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
   .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
@@ -51,7 +51,6 @@
   /* Hero */
   .hero{padding:72px 0 88px;position:relative;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;position:relative}
-  .hero-logo{justify-self:end;width:100%;max-width:420px;height:auto;mix-blend-mode:lighten}
   .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,5.4vw,4.4rem);line-height:1.08;letter-spacing:-.03em}
   .hero h1 em{white-space:nowrap}
@@ -145,8 +144,8 @@
     .gp-art{max-width:420px}
     .top nav{gap:18px}
     .hero-grid{grid-template-columns:1fr}
-    .hero-logo{display:none}
-    .hero-grid{text-align:left}
+    body{background-position:-2000px 0,left top,0 0}
+      .hero-grid{text-align:left}
     .hero{padding-top:40px;padding-bottom:48px}
     .games{padding-top:44px}
     .games-head{margin-bottom:32px}
@@ -193,7 +192,6 @@
       <a class="btn btn-line" href="#games">See all games</a>
     </div>
    </div>
-   <img class="hero-logo" src="assets/cwick-lockup-dark.webp" alt="CwickGames logo" width="800" height="800">
   </div>
 
 </section>
